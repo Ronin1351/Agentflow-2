@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary-success: #f97316;
+  --color-primary-reached: #22c55e;
+  --color-primary-message: #3b82f6;
+  --color-primary-disconnected: #ef4444;
+  
+  --color-bg-base: #18181b;
+  --color-bg-card: rgba(255, 255, 255, 0.05);
+  --color-bg-card-hover: rgba(255, 255, 255, 0.1);
+  
+  --color-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.light-theme {
+  filter: invert(1) hue-rotate(180deg);
+  background-color: white; /* Inverted background color */
+}
+
+/* Fix any specifically problematic areas in light mode (e.g. scrollbar thumb is inverted so it works fine) */
+html.light-theme img, html.light-theme svg.preserve-colors {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+@utility shadow-neumo {
+  box-shadow: 
+    7px 7px 14px rgba(0, 0, 0, 0.6), 
+    -7px -7px 14px rgba(255, 255, 255, 0.05);
+}
+
+@utility shadow-neumo-sm {
+  box-shadow: 
+    4px 4px 8px rgba(0, 0, 0, 0.6), 
+    -4px -4px 8px rgba(255, 255, 255, 0.05);
+}
+
+@utility shadow-neumo-inset {
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.6), 
+    inset -6px -6px 12px rgba(255, 255, 255, 0.04);
+}
+
+@utility shadow-neumo-active {
+  box-shadow: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.8), 
+    inset -4px -4px 8px rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
